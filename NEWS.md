@@ -1,7 +1,8 @@
 3.2.0 2026-11-xx
-* Add support for SID version 5
-* Support new residfp caps and noise level tunables
-* sidlite: corrected ring modulation
+* Add support for SID version 5 (#277, #282)
+* Support new residfp caps and noise level tunables (#274, #278)
+* sidlite: corrected ring modulation (#279)
+* performance optimizations (#285, #288)
 
 
 
