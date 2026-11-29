@@ -69,7 +69,7 @@ private:
     unsigned int batchLimit = 1;
     unsigned int batchCount = 1;
 
-  private:
+private:
     /**
      * Scan the event queue and schedule event for execution.
      *
