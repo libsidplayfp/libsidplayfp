@@ -42,7 +42,7 @@ private:
     c64opl *m_opl;
 
 public:
-    OplBank(c64opl *opl)
+    explicit OplBank(c64opl *opl)
       : m_opl(opl)
     {}
 
