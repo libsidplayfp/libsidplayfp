@@ -240,7 +240,7 @@ void MUS::tryLoad(const buffer_t& musBuf,
         info->m_commentString.push_back(petsciiToAscii(spPet));
     }
 
-    spPet++;
+    ++spPet;
 
     // If we appear to have additional data at the end, check is it's
     // another mus file (but only if a second file isn't supplied)

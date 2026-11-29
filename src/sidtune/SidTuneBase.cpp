@@ -572,7 +572,7 @@ std::string SidTuneBase::petsciiToAscii(SmartPtr_sidtt<const uint8_t>& spPet)
     do
     {
         const uint8_t petsciiChar = *spPet;
-        spPet++;
+        ++spPet;
 
         if ((petsciiChar == 0x00) || (petsciiChar == 0x0d))
             break;
