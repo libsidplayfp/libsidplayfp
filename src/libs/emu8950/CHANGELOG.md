@@ -1,3 +1,7 @@
+# v1.2.5 (2026-11-30)
+BugFix: thanks @madscient
+- Fixed the bass drum in rhythm mode with CON = 1 to output the carrier alone, as on a real Y8950. (Issue[#18](https://github.com/digital-sound-antiques/emu8950/issues/18))
+
 # v1.2.4 (2026-11-09)
 BugFix: thanks @madscient
 - Fixed PCM BSY (status bit 0) to follow the START bit of $07, as on a real Y8950. It no longer drops at the end of a sample and is now cleared when START is cleared. (Issue[#16](https://github.com/digital-sound-antiques/emu8950/issues/16))
