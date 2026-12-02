@@ -50,7 +50,7 @@ protected:
     static const char ERR_INVALID_CHIP[];
 
 protected:
-    EventScheduler *eventScheduler = nullptr;
+    EventScheduler *m_eventScheduler = nullptr;
 
     OPL *m_opl = nullptr;
 
@@ -64,8 +64,6 @@ protected:
 
     /// Current position in buffer
     int m_bufferpos = 0;
-
-    std::string m_error;
 
 protected:
     void write(uint_least8_t addr, uint8_t data) override final
@@ -86,10 +84,6 @@ protected:
     }
 
 public:
-    oplemu() :
-        m_error("N/A")
-    {}
-
     ~oplemu() override
     {
         delete [] m_buffer;
@@ -100,20 +94,26 @@ public:
      */
     void clock()
     {
-        const event_clock_t cycles = eventScheduler->getTime(EVENT_CLOCK_PHI1) - m_accessClk;
+        const event_clock_t cycles = m_eventScheduler->getTime(EVENT_CLOCK_PHI1) - m_accessClk;
         m_accessClk += cycles;
+
+        // Calculate the number of samples to produce
+        //   n = cycles/sysfreq * outputfreq
         float c = cycles * m_clockRatio + m_err;
-        int bytes = std::ceil(c);
+        float bytes = std::ceil(c);
         m_err = bytes - c;
+        int n = static_cast<int>(bytes);
+
         short *buf = m_buffer + m_bufferpos;
-        for (int i=0; i<bytes; i++)
+        for (int i=0; i<n; i++)
             buf[i] = OPL_calc(m_opl);
-        m_bufferpos += bytes;
+        m_bufferpos += n;
     }
 
     void reset() override final
     {
         OPL_reset(m_opl);
+        m_err = 0.f;
     }
 
     /**
@@ -127,20 +127,22 @@ public:
     {
         m_opl = OPL_new(OPL_CLOCK, rate);
         OPL_setChipType(m_opl, model);
-        eventScheduler = scheduler;
+        m_eventScheduler = scheduler;
+        m_err = 0.f;
     }
 
     /**
      * Unlock opl.
      */
-    void unlock() { if (m_opl) OPL_delete(m_opl); eventScheduler = nullptr; }
+    void unlock()
+    {
+        if (m_opl)
+            OPL_delete(m_opl);
 
-    bool locked() const { return eventScheduler != nullptr; }
+        m_eventScheduler = nullptr;
+    }
 
-    /**
-     * Set OPL model.
-     */
-    //void model(SidConfig::opl_model_t model) {}
+    bool locked() const { return m_eventScheduler != nullptr; }
 
     /**
      * Set the sampling frequency.
@@ -156,11 +158,6 @@ public:
         m_buffer = new short[buffersize];
         m_clockRatio = outputfreq / systemfreq;
     }
-
-    /**
-     * Get a detailed error message.
-     */
-    const char* error() const { return m_error.c_str(); }
 
     /**
      * Get the current position in buffer.
