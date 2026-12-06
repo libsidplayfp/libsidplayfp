@@ -1,0 +1,7 @@
+<map id="libsidplayfp::c64opl" name="libsidplayfp::c64opl">
+<area shape="rect" id="Node000001" title=" " alt="" coords="8,81,157,109"/>
+<area shape="rect" id="Node000003" href="$classlibsidplayfp_1_1oplemu.html" title=" " alt="" coords="5,157,160,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="84,123,85,157,80,155,81,126"/>
+<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1Bank.html" title=" " alt="" coords="13,5,152,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,46,85,81,80,80,81,51"/>
+</map>

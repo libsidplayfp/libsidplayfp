@@ -1,9 +1,13 @@
 <map id="ReSIDfpBuilder::config" name="ReSIDfpBuilder::config">
-<area shape="rect" id="Node000001" title=" " alt="" coords="173,181,340,207"/>
-<area shape="rect" id="Node000002" href="$classProperty.html" title=" " alt="" coords="5,13,156,38"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,50,110,104,127,131,149,155,170,169,194,179,192,184,168,174,146,159,123,135,106,106,85,52"/>
-<area shape="rect" id="Node000003" href="$classProperty.html" title=" " alt="" coords="180,5,333,45"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,59,259,181,254,181,254,59"/>
-<area shape="rect" id="Node000004" href="$classProperty.html" title=" " alt="" coords="357,13,492,38"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="405,50,270,183,266,179,401,46"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="317,244,483,271"/>
+<area shape="rect" id="Node000002" href="$classProperty.html" title=" " alt="" coords="6,114,157,142"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,137,234,150,294,173,347,207,387,244,382,243,344,211,291,177,232,156,173,142"/>
+<area shape="rect" id="Node000003" href="$classProperty.html" title=" " alt="" coords="5,166,158,211"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,200,293,224,355,243,350,244,292,230,173,206"/>
+<area shape="rect" id="Node000004" href="$classProperty.html" title=" " alt="" coords="5,235,158,280"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,255,318,256,314,259,173,260"/>
+<area shape="rect" id="Node000005" href="$classProperty.html" title=" " alt="" coords="20,304,143,331"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="158,307,292,285,356,271,351,273,293,291,159,312"/>
+<area shape="rect" id="Node000006" href="$classProperty.html" title=" " alt="" coords="14,357,149,385"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="163,364,227,353,292,333,318,320,343,303,382,273,387,271,347,307,321,324,294,338,229,359,164,369"/>
 </map>

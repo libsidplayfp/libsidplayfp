@@ -1,5 +1,7 @@
 <map id="hashlib::detail::disjunction&lt; B1, Bn... &gt;" name="hashlib::detail::disjunction&lt; B1, Bn... &gt;">
-<area shape="rect" id="Node000001" title=" " alt="" coords="7,108,201,148"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,203,60"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,74,107,108,101,108,101,74"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="58,115,251,160"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,22,123,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,59,137,114,132,115,85,64"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="147,5,344,67"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="210,77,176,117,173,112,205,80"/>
 </map>

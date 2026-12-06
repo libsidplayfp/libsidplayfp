@@ -1,5 +1,5 @@
 <map id="libsidplayfp::prg" name="libsidplayfp::prg">
-<area shape="rect" id="Node000001" title=" " alt="" coords="36,79,163,104"/>
-<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1SidTuneBase.html" title=" " alt="" coords="5,5,193,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,44,102,79,97,79,97,44"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="36,81,162,109"/>
+<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1SidTuneBase.html" title=" " alt="" coords="5,5,193,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,47,101,82,97,80,97,51"/>
 </map>

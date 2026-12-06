@@ -1,0 +1,9 @@
+<map id="USBSID_NS::USBSID_DeviceInfo" name="USBSID_NS::USBSID_DeviceInfo">
+<area shape="rect" id="Node000001" title=" " alt="" coords="72,200,301,228"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="31,99,118,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,135,174,198,169,200,99,140"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,144,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="75,63,77,99,72,98,74,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="141,99,306,127"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,140,194,201,189,198,211,143"/>
+</map>

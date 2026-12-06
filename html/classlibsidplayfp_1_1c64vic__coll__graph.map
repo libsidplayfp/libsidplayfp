@@ -1,9 +1,9 @@
 <map id="libsidplayfp::c64vic" name="libsidplayfp::c64vic">
-<area shape="rect" id="Node000001" title=" " alt="" coords="105,152,253,177"/>
-<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1MOS656X.html" title=" " alt="" coords="5,79,175,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,110,166,150,163,154,113,115"/>
-<area shape="rect" id="Node000003" href="$classlibsidplayfp_1_1Event.html" title=" " alt="" coords="19,5,161,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,44,93,79,87,79,87,44"/>
-<area shape="rect" id="Node000004" href="$classlibsidplayfp_1_1Bank.html" title=" " alt="" coords="199,79,338,104"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="245,115,196,154,192,150,242,110"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="104,157,251,184"/>
+<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1MOS656X.html" title=" " alt="" coords="5,81,174,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,116,165,156,159,157,116,121"/>
+<area shape="rect" id="Node000003" href="$classlibsidplayfp_1_1Event.html" title=" " alt="" coords="18,5,161,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="91,46,92,81,87,80,88,51"/>
+<area shape="rect" id="Node000004" href="$classlibsidplayfp_1_1Bank.html" title=" " alt="" coords="198,81,336,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="242,118,195,159,192,154,237,120"/>
 </map>

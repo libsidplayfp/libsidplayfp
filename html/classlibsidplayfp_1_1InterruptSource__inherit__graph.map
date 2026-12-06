@@ -1,7 +1,7 @@
 <map id="libsidplayfp::InterruptSource" name="libsidplayfp::InterruptSource">
-<area shape="rect" id="Node000001" title=" " alt="" coords="152,5,359,31"/>
-<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1InterruptSource6526.html" title=" " alt="" coords="5,79,244,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,40,147,81,145,76,221,35"/>
-<area shape="rect" id="Node000003" href="$classlibsidplayfp_1_1InterruptSource8521.html" title=" " alt="" coords="268,79,507,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="290,35,367,76,364,81,287,39"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="152,5,357,33"/>
+<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1InterruptSource6526.html" title=" " alt="" coords="5,81,243,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,41,148,83,146,78,215,41"/>
+<area shape="rect" id="Node000003" href="$classlibsidplayfp_1_1InterruptSource8521.html" title=" " alt="" coords="267,81,504,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="292,38,365,81,360,80,291,44"/>
 </map>

@@ -1,39 +1,39 @@
 <map id="libsidplayfp::Event" name="libsidplayfp::Event">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,498,148,523"/>
-<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="209,5,445,45"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,484,93,389,117,261,133,196,151,137,171,88,194,56,210,43,213,47,198,59,176,91,156,139,138,197,122,262,98,390,84,485"/>
-<area shape="rect" id="Node000003" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,69,427,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="75,484,79,412,95,314,110,261,130,209,158,161,194,119,227,99,229,104,198,123,163,164,135,212,115,263,100,315,84,412,80,484"/>
-<area shape="rect" id="Node000004" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,133,427,173"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="77,484,84,422,103,341,118,298,138,256,163,217,194,183,226,164,229,169,198,187,167,221,143,259,123,300,108,343,90,423,82,484"/>
-<area shape="rect" id="Node000005" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,197,427,237"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="79,484,91,434,112,370,146,304,168,273,194,247,226,229,229,233,198,251,172,277,150,306,117,372,96,435,85,485"/>
-<area shape="rect" id="Node000006" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,261,427,301"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="84,484,99,445,122,398,154,351,194,311,227,294,229,299,198,315,158,355,126,401,103,448,89,486"/>
-<area shape="rect" id="Node000007" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="196,326,459,381"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="93,485,136,437,164,412,195,390,217,378,219,383,197,394,167,416,140,441,97,489"/>
-<area shape="rect" id="Node000008" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="196,405,459,459"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="127,491,195,468,232,457,233,462,197,473,129,496"/>
-<area shape="rect" id="Node000009" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="196,483,459,538"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="162,508,196,508,196,513,162,513"/>
-<area shape="rect" id="Node000010" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,563,427,603"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="129,525,197,547,245,560,244,565,195,552,127,530"/>
-<area shape="rect" id="Node000011" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="215,627,440,667"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="100,532,142,574,169,595,197,612,225,624,223,629,195,617,166,599,139,578,96,536"/>
-<area shape="rect" id="Node000012" href="$classlibsidplayfp_1_1MOS656X.html" title=" " alt="" coords="243,691,412,717"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="91,535,107,568,130,607,161,645,197,676,219,688,243,695,242,700,217,692,195,681,157,649,126,610,102,570,86,537"/>
-<area shape="rect" id="Node000014" href="$classlibsidplayfp_1_1SerialPort.html" title=" " alt="" coords="243,741,412,766"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="87,536,100,578,123,630,155,683,175,706,198,726,219,738,243,746,242,751,217,743,194,730,171,710,150,686,118,633,95,580,82,537"/>
-<area shape="rect" id="Node000015" href="$classlibsidplayfp_1_1Timer.html" title=" " alt="" coords="255,790,399,815"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="84,537,95,588,115,653,130,687,149,720,171,750,198,775,225,790,256,799,254,804,223,795,194,779,167,753,144,723,126,690,110,655,90,589,79,538"/>
-<area shape="rect" id="Node000018" href="$classlibsidplayfp_1_1Tod.html" title=" " alt="" coords="263,839,391,865"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="82,537,89,597,108,676,123,718,142,758,167,794,198,826,229,843,263,850,262,856,227,848,194,830,163,798,138,760,118,720,103,678,84,598,77,537"/>
-<area shape="rect" id="Node000019" href="$classlibsidplayfp_1_1USBSID.html" title=" " alt="" coords="250,889,405,914"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="81,537,85,606,101,698,116,747,137,794,163,838,198,875,222,890,251,898,249,903,220,895,194,879,159,841,132,797,111,749,96,699,80,607,75,537"/>
-<area shape="rect" id="Node000013" href="$classlibsidplayfp_1_1c64vic.html" title=" " alt="" coords="509,691,657,717"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="426,701,509,701,509,707,426,707"/>
-<area shape="rect" id="Node000016" href="$classlibsidplayfp_1_1TimerA.html" title=" " alt="" coords="507,766,660,791"/>
-<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="413,792,506,783,506,788,413,797"/>
-<area shape="rect" id="Node000017" href="$classlibsidplayfp_1_1TimerB.html" title=" " alt="" coords="507,815,660,841"/>
-<area shape="poly" id="edge16_Node000015_Node000017" title=" " alt="" coords="413,808,507,818,506,823,413,814"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,539,148,567"/>
+<area shape="rect" id="Node000002" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="209,5,444,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,524,92,421,115,282,131,212,149,149,170,96,194,61,212,48,209,53,198,64,175,99,154,150,136,214,120,283,97,422,84,524"/>
+<area shape="rect" id="Node000003" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,75,426,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="74,523,77,445,82,395,92,340,106,283,128,227,156,175,194,130,229,109,226,113,197,134,161,178,132,230,111,285,97,341,87,395,82,446,79,524"/>
+<area shape="rect" id="Node000004" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,144,426,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="76,523,83,457,101,370,116,323,136,278,162,236,194,199,229,179,226,183,197,203,166,239,140,281,121,325,106,371,88,458,81,524"/>
+<area shape="rect" id="Node000005" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,213,426,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="79,523,90,469,110,400,125,364,144,329,167,297,194,268,229,249,226,253,197,272,171,300,149,332,130,366,115,402,95,470,84,524"/>
+<area shape="rect" id="Node000006" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,283,426,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="83,524,97,482,120,432,152,381,172,358,194,338,229,320,225,324,197,342,176,362,156,384,125,434,102,484,88,525"/>
+<area shape="rect" id="Node000007" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="196,352,458,413"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="93,525,136,473,163,446,194,423,218,412,214,416,197,427,167,450,140,477,98,528"/>
+<area shape="rect" id="Node000008" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="196,437,458,498"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="129,531,195,508,231,497,227,501,197,513,132,536"/>
+<area shape="rect" id="Node000009" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="196,522,458,584"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="162,551,198,551,193,555,165,555"/>
+<area shape="rect" id="Node000010" href="$classlibsidplayfp_1_1EventCallback.html" title=" " alt="" coords="228,608,426,653"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="129,570,196,593,238,606,233,609,195,598,130,575"/>
+<area shape="rect" id="Node000011" href="$classlibsidplayfp_1_1FastEventCallback.html" title=" " alt="" coords="215,677,439,722"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="98,576,142,621,169,644,197,663,223,676,218,678,194,667,165,648,139,625,99,582"/>
+<area shape="rect" id="Node000012" href="$classlibsidplayfp_1_1MOS656X.html" title=" " alt="" coords="243,746,411,774"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="88,579,106,616,129,658,159,698,197,732,219,744,245,753,240,754,217,748,194,737,155,702,125,660,101,618,88,584"/>
+<area shape="rect" id="Node000014" href="$classlibsidplayfp_1_1SerialPort.html" title=" " alt="" coords="243,798,411,826"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="84,579,99,627,121,682,154,737,174,762,197,783,219,795,245,805,240,807,217,800,194,787,170,765,149,740,117,684,94,628,84,585"/>
+<area shape="rect" id="Node000015" href="$classlibsidplayfp_1_1Timer.html" title=" " alt="" coords="255,850,398,878"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="81,579,93,636,114,705,128,741,147,776,170,808,197,835,225,851,257,861,252,862,223,855,194,839,166,811,143,779,124,743,109,707,88,637,81,584"/>
+<area shape="rect" id="Node000018" href="$classlibsidplayfp_1_1Tod.html" title=" " alt="" coords="263,902,390,930"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="79,580,88,646,106,729,121,773,141,815,166,854,197,887,228,905,266,915,260,916,226,910,194,891,162,857,136,817,116,775,101,731,83,647,79,585"/>
+<area shape="rect" id="Node000019" href="$classlibsidplayfp_1_1USBSID.html" title=" " alt="" coords="250,954,404,982"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="78,580,84,655,99,752,114,803,135,853,162,899,197,939,222,954,252,966,246,965,219,959,194,943,158,902,130,856,109,805,94,753,78,656,77,585"/>
+<area shape="rect" id="Node000013" href="$classlibsidplayfp_1_1c64vic.html" title=" " alt="" coords="508,746,656,774"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="426,757,511,759,506,760,427,762"/>
+<area shape="rect" id="Node000016" href="$classlibsidplayfp_1_1TimerA.html" title=" " alt="" coords="506,824,658,852"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="414,852,508,845,503,846,415,858"/>
+<area shape="rect" id="Node000017" href="$classlibsidplayfp_1_1TimerB.html" title=" " alt="" coords="506,876,658,904"/>
+<area shape="poly" id="edge16_Node000015_Node000017" title=" " alt="" coords="414,870,508,882,503,883,414,875"/>
 </map>
