@@ -127,6 +127,7 @@ int main(int argc, char* argv[])
     SidConfig cfg;
     cfg.frequency = SAMPLERATE;
     cfg.samplingMethod = SidConfig::INTERPOLATE;
+    cfg.forceOpl = true;
     cfg.sidEmulation = rs.get();
     if (!m_engine.config(cfg))
     {
