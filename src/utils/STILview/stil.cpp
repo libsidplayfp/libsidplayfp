@@ -32,6 +32,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <cstdio>      // For snprintf() and NULL
+#include <algorithm>
 #include <iostream>
 #include <iomanip>
 #include <fstream>
@@ -92,6 +93,13 @@ void convertSlashes(std::string &str) { std::replace(str.begin(), str.end(), '/'
  */
 void convertToSlashes(std::string &str) { std::replace(str.begin(), str.end(), SLASH, '/'); }
 
+/**
+ * Converts string to lowercase.
+ *
+ * @param
+ *      str - what to convert
+ */
+void toLower(std::string &str) { std::transform(str.begin(), str.end(), str.begin(), ::tolower); }
 
 // CONSTRUCTOR
 STIL::STIL(const char *stilPath, const char *bugsPath) :
@@ -696,7 +704,9 @@ STIL::getDirs(ifstream &inFile, dirList &dirs, bool isSTILFile)
         if (newDir && (line[0] == '/'))
         {
             // Get the directory only
-            const string dirName(line, 0, line.find_last_of('/') + 1);
+            string dirName(line, 0, line.find_last_of('/') + 1);
+            // standardize to lowercase
+            toLower(dirName);
 
             if (!isSTILFile)
             {
@@ -758,7 +768,8 @@ STIL::positionToEntry(const char *entryStr, ifstream &inFile, dirList &dirs)
     const bool globComm = (pathLen == entryStrLen);
 
     // Find it in the table.
-    const string entry(entryStr, pathLen);
+    string entry(entryStr, pathLen);
+    toLower(entry);
     dirList::iterator elem = dirs.find(entry);
 
     if (elem == dirs.end())
