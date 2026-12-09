@@ -68,7 +68,7 @@ protected:
     {
 #ifdef VICE_TESTSUITE
 #  ifdef PRINTSCREENCODES
-        if (addr >= 0x0400 && addr <= 0x07ff)
+        if (addr >= 0x0400 && addr <= 0x07e7)
         {
             const char *fg = "[0;94";
             const char *bg = ";44";
