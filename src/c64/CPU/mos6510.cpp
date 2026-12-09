@@ -35,6 +35,8 @@
 #include <iomanip>
 #include <sstream>
 
+// Uncomment to debug the opcode table setup
+//#define COMMAND_TABLE
 
 namespace libsidplayfp
 {
@@ -1519,7 +1521,7 @@ void MOS6510::buildInstructionTable()
 {
     for (unsigned int i = 0; i < 0x100; i++)
     {
-#ifndef NDEBUG
+#ifdef COMMAND_TABLE
         printf("Building Command %u[%02x]... ", i, i);
 #endif
 
@@ -2156,7 +2158,7 @@ void MOS6510::buildInstructionTable()
         // check for IRQ triggers or fetch next opcode...
         instrTable[buildCycle].func = &StaticFuncWrapper<&MOS6510::interruptsAndNextOpcode>;
 
-#ifndef NDEBUG
+#ifdef COMMAND_TABLE
         printf("Done [%u Cycles]\n", buildCycle - (i << 3));
 #endif
     }
