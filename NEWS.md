@@ -1,3 +1,9 @@
+3.2.1 2026-12-xx
+* Revert to scale channels by 1/sqrt(n) and hard clip to avoid overflows
+* Make STIL lookup work indepentend from case (#291)
+
+
+
 3.2.0 2026-12-06
 * Add support for SID version 5 (#277, #282)
 * Support new residfp caps and noise level tunables (#274, #278)
