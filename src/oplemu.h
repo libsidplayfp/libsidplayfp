@@ -40,7 +40,7 @@
 namespace libsidplayfp
 {
 
-class oplemu : public c64opl
+class oplemu final : public c64opl
 {
 private:
     static constexpr uint32_t OPL_CLOCK = 3579545;
@@ -66,7 +66,7 @@ protected:
     int m_bufferpos = 0;
 
 protected:
-    void write(uint_least8_t addr, uint8_t data) override final
+    void write(uint_least8_t addr, uint8_t data) override
     {
         clock();
         if (addr == 0x40)
@@ -75,7 +75,7 @@ protected:
             OPL_writeIO(m_opl, 1, data); // register write
     }
 
-    uint8_t read(uint_least8_t addr) override final
+    uint8_t read(uint_least8_t addr) override
     {
         clock();
         if (addr == 0x60)
@@ -110,7 +110,7 @@ public:
         m_bufferpos += n;
     }
 
-    void reset() override final
+    void reset() override
     {
         OPL_reset(m_opl);
         m_err = 0.f;

@@ -43,12 +43,12 @@ public:
     virtual void reset() = 0;
 
     // Bank functions
-    void poke(uint_least16_t address, uint8_t value) override
+    void poke(uint_least16_t address, uint8_t value) override final
     {
         write(address & 0x7f, value);
     }
 
-    uint8_t peek(uint_least16_t address) override
+    uint8_t peek(uint_least16_t address) override final
     {
         return read(address & 0x7f);
     }
