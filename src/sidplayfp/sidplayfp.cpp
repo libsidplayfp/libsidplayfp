@@ -156,3 +156,8 @@ short* sidplayfp::oplBuffer() const
 {
     return sidplayer.oplBuffer();
 }
+
+void sidplayfp::zeroXyHack(bool enable)
+{
+    return sidplayer.zeroXyHack(enable);
+}
