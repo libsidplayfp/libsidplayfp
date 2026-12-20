@@ -139,6 +139,7 @@ public:
         if (m_opl)
             OPL_delete(m_opl);
 
+        m_opl = nullptr;
         m_eventScheduler = nullptr;
     }
 
