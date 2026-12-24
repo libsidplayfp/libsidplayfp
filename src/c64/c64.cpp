@@ -211,6 +211,7 @@ void c64::clearChips()
     deleteSids(extraSidBanks);
 
     delete m_oplBank;
+    m_oplBank = nullptr;
 }
 
 }
