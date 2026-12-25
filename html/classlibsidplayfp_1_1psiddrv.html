@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">libsidplayfp<span id="projectnumber">&#160;3.2.0</span>
+   <div id="projectname">libsidplayfp<span id="projectnumber">&#160;3.3.0</span>
    </div>
   </td>
  </tr>
@@ -75,6 +75,7 @@ Public Member Functions</h2></td></tr>
 uint_least16_t&#160;</td><td class="memItemRight" valign="bottom"><b>driverAddr</b> () const</td></tr>
 <tr class="memitem:aa2b4d32af47bbf964a2d28a0af88af15" id="r_aa2b4d32af47bbf964a2d28a0af88af15"><td class="memItemLeft" align="right" valign="top"><a id="aa2b4d32af47bbf964a2d28a0af88af15" name="aa2b4d32af47bbf964a2d28a0af88af15"></a>
 uint_least16_t&#160;</td><td class="memItemRight" valign="bottom"><b>driverLength</b> () const</td></tr>
+<tr class="memitem:a8cd394c1a1b78ec08d2338c7e4ae935d" id="r_a8cd394c1a1b78ec08d2338c7e4ae935d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cd394c1a1b78ec08d2338c7e4ae935d">setZeroXY</a> (bool zxy)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="ae5826b258e3366c32516a473f1e080c9" name="ae5826b258e3366c32516a473f1e080c9"></a>
@@ -149,6 +150,33 @@ uint_least16_t&#160;</td><td class="memItemRight" valign="bottom"><b>driverLengt
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a8cd394c1a1b78ec08d2338c7e4ae935d" name="a8cd394c1a1b78ec08d2338c7e4ae935d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd394c1a1b78ec08d2338c7e4ae935d">&#9670;&#160;</a></span>setZeroXY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void libsidplayfp::psiddrv::setZeroXY </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>zxy</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Zero out X and Y registers before the init routine as a workaround for broken tunes.</p>
+<dl class="section note"><dt>Note</dt><dd>call before <a class="el" href="#a7bb22f62de39c0eece4fae037c75354b">install</a> </dd></dl>
 
 </div>
 </div>

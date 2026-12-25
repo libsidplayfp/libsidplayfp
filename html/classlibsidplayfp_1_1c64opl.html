@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">libsidplayfp<span id="projectnumber">&#160;3.2.0</span>
+   <div id="projectname">libsidplayfp<span id="projectnumber">&#160;3.3.0</span>
    </div>
   </td>
  </tr>
@@ -93,8 +93,8 @@ Collaboration diagram for libsidplayfp::c64opl:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a66d19aaa51a32e95d3dba97af5f2e93c" id="r_a66d19aaa51a32e95d3dba97af5f2e93c"><td class="memItemLeft" align="right" valign="top"><a id="a66d19aaa51a32e95d3dba97af5f2e93c" name="a66d19aaa51a32e95d3dba97af5f2e93c"></a>
 virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>reset</b> ()=0</td></tr>
-<tr class="memitem:a08af3aae84b913356c4b154e50467d78" id="r_a08af3aae84b913356c4b154e50467d78"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08af3aae84b913356c4b154e50467d78">poke</a> (uint_least16_t address, uint8_t value) override</td></tr>
-<tr class="memitem:ab5a05949e8dbc7e9863ce1081e50b523" id="r_ab5a05949e8dbc7e9863ce1081e50b523"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5a05949e8dbc7e9863ce1081e50b523">peek</a> (uint_least16_t address) override</td></tr>
+<tr class="memitem:a58609e623d7098b1262e05bc93fcf41d" id="r_a58609e623d7098b1262e05bc93fcf41d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58609e623d7098b1262e05bc93fcf41d">poke</a> (uint_least16_t address, uint8_t value) override final</td></tr>
+<tr class="memitem:afea29ce79a8445a6031aa9c964ed4f21" id="r_afea29ce79a8445a6031aa9c964ed4f21"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afea29ce79a8445a6031aa9c964ed4f21">peek</a> (uint_least16_t address) override final</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -106,8 +106,8 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>write</b> (ui
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>OPL interface. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ab5a05949e8dbc7e9863ce1081e50b523" name="ab5a05949e8dbc7e9863ce1081e50b523"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab5a05949e8dbc7e9863ce1081e50b523">&#9670;&#160;</a></span>peek()</h2>
+<a id="afea29ce79a8445a6031aa9c964ed4f21" name="afea29ce79a8445a6031aa9c964ed4f21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afea29ce79a8445a6031aa9c964ed4f21">&#9670;&#160;</a></span>peek()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -124,7 +124,7 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>write</b> (ui
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -141,8 +141,8 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>write</b> (ui
 
 </div>
 </div>
-<a id="a08af3aae84b913356c4b154e50467d78" name="a08af3aae84b913356c4b154e50467d78"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a08af3aae84b913356c4b154e50467d78">&#9670;&#160;</a></span>poke()</h2>
+<a id="a58609e623d7098b1262e05bc93fcf41d" name="a58609e623d7098b1262e05bc93fcf41d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58609e623d7098b1262e05bc93fcf41d">&#9670;&#160;</a></span>poke()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -163,7 +163,7 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>write</b> (ui
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel final">final</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

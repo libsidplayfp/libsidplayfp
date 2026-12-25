@@ -19,7 +19,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">libsidplayfp<span id="projectnumber">&#160;3.2.0</span>
+   <div id="projectname">libsidplayfp<span id="projectnumber">&#160;3.3.0</span>
    </div>
   </td>
  </tr>
@@ -91,6 +91,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setChargen</b> (const
 <tr class="memitem:a8d3ea38e03e20512abf75e037133b1d4" id="r_a8d3ea38e03e20512abf75e037133b1d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d3ea38e03e20512abf75e037133b1d4">getBufSize</a> (unsigned int cycles)</td></tr>
 <tr class="memitem:a7f5cb88c9ffbb7ba393874ce99301ba1" id="r_a7f5cb88c9ffbb7ba393874ce99301ba1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f5cb88c9ffbb7ba393874ce99301ba1">installedOpl</a> () const</td></tr>
 <tr class="memitem:a6df35e0a6cf2217a73d97f6c8fe355a9" id="r_a6df35e0a6cf2217a73d97f6c8fe355a9"><td class="memItemLeft" align="right" valign="top">short *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6df35e0a6cf2217a73d97f6c8fe355a9">oplBuffer</a> () const</td></tr>
+<tr class="memitem:a3782c24f30f2f0a7c6632f3a267a75c0" id="r_a3782c24f30f2f0a7c6632f3a267a75c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3782c24f30f2f0a7c6632f3a267a75c0">zeroXyHack</a> (bool enable)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>sidplayfp </p>
@@ -672,6 +673,31 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setChargen</b> (const
 <p>Get the current playing time.</p>
 <dl class="section return"><dt>Returns</dt><dd>the current playing time measured in milliseconds. </dd></dl>
 <dl class="section since"><dt>Since</dt><dd>2.0 </dd></dl>
+
+</div>
+</div>
+<a id="a3782c24f30f2f0a7c6632f3a267a75c0" name="a3782c24f30f2f0a7c6632f3a267a75c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3782c24f30f2f0a7c6632f3a267a75c0">&#9670;&#160;</a></span>zeroXyHack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sidplayfp::zeroXyHack </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enable</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Zero out X and Y registers before the init routine as a workaround for broken tunes.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enable</td><td>true enable the hack, false disable it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section since"><dt>Since</dt><dd>3.3 </dd></dl>
 
 </div>
 </div>
