@@ -170,6 +170,7 @@ void Player::initialise()
     m_info.m_driverLength = driver.driverLength();
     m_info.m_powerOnDelay = powerOnDelay;
 
+    driver.setZeroXY(m_zeroXyHack);
     driver.install(m_c64.getMemInterface(), m_videoSwitch);
 
     if (!m_tune->placeSidTuneInC64mem(m_c64.getMemInterface())) UNLIKELY

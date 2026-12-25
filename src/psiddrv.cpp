@@ -1,7 +1,7 @@
 /*
  * This file is part of libsidplayfp, a SID player engine.
  *
- * Copyright 2011-2015 Leandro Nini <drfiemost@users.sourceforge.net>
+ * Copyright 2011-2026 Leandro Nini <drfiemost@users.sourceforge.net>
  * Copyright 2007-2010 Antti Lankila
  * Copyright 2001 Simon White
  *
@@ -210,6 +210,8 @@ bool psiddrv::drvReloc()
 
 void psiddrv::install(sidmemory& mem, uint8_t video) const
 {
+    bool const isbasic = m_tuneInfo->compatibility() == SidTuneInfo::COMPATIBILITY_BASIC;
+
     mem.fillRam(0, static_cast<uint8_t>(0), 0x3ff);
 
     if (m_tuneInfo->compatibility() >= SidTuneInfo::COMPATIBILITY_R64)
@@ -224,7 +226,7 @@ void psiddrv::install(sidmemory& mem, uint8_t video) const
 
     // If not a basic tune then the psiddrv must install
     // interrupt hooks and trap programs trying to restart basic
-    if (m_tuneInfo->compatibility() == SidTuneInfo::COMPATIBILITY_BASIC)
+    if (isbasic)
     {
         // Install hook to set subtune number for basic
         mem.setBasicSubtune((uint8_t)(m_tuneInfo->currentSong() - 1));
@@ -255,8 +257,21 @@ void psiddrv::install(sidmemory& mem, uint8_t video) const
     pos++;
 
     // Set init address
-    mem.writeMemWord(pos, m_tuneInfo->compatibility() == SidTuneInfo::COMPATIBILITY_BASIC ?
-                     0xbf55 : m_tuneInfo->initAddr());
+    if (zeroXY && !isbasic)
+    {
+        // hijack the init routine to zero out X and Y registers
+        mem.writeMemByte(0x2f0, 0xa2); // LDX
+        mem.writeMemByte(0x2f1, 0x00);
+        mem.writeMemByte(0x2f2, 0xa0); // LDY
+        mem.writeMemByte(0x2f3, 0x00);
+        mem.writeMemByte(0x2f4, 0x4c); // JMP
+        mem.writeMemWord(0x2f5, m_tuneInfo->initAddr());
+        mem.writeMemWord(pos, 0x2f0);
+    }
+    else
+    {
+        mem.writeMemWord(pos, isbasic ? 0xbf55 : m_tuneInfo->initAddr());
+    }
     pos += 2;
 
     // Set play address

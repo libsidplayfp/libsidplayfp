@@ -44,6 +44,8 @@ private:
     uint_least16_t m_driverAddr;
     uint_least16_t m_driverLength;
 
+    bool zeroXY = false;
+
 private:
     /**
      * Get required I/O map to reach address
@@ -82,6 +84,14 @@ public:
 
     uint_least16_t driverAddr() const { return m_driverAddr; }
     uint_least16_t driverLength() const { return m_driverLength; }
+
+    /**
+     * Zero out X and Y registers before the init routine
+     * as a workaround for broken tunes.
+     *
+     * @note call before #install
+     */
+    void setZeroXY(bool zxy) { zeroXY = zxy; }
 };
 
 }
