@@ -177,12 +177,10 @@ nodist_src_libsidplayfp_la_HEADERS = \
 src/sidplayfp/sidversion.h
 
 src_libsidplayfp_la_CPPFLAGS = \
-$(AM_CPPFLAGS) \
-$(LIBGCRYPT_CFLAGS)
+$(AM_CPPFLAGS)
 
 src_libsidplayfp_la_LIBADD = \
-src/builders/sidlite-builder/libsidplayfp-sidlite.la \
-$(LIBGCRYPT_LIBS)
+src/builders/sidlite-builder/libsidplayfp-sidlite.la
 
 if RESIDFP_SUPPORT
   src_libsidplayfp_la_LIBADD += src/builders/residfp-builder/libsidplayfp-residfp.la 
