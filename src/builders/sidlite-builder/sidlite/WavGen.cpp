@@ -365,14 +365,14 @@ wg_output_t WavGen::clock(const ADSR *adsr)
         EnvOut = adsr->counter(Channel);
         unsigned char Envelope = (LIKELY(m_settings->is8580()))
             ? EnvOut : ADSR_DAC_6581[EnvOut];
-        int swave = static_cast<int>(WavGenOut) - CRSID_WAVE_MID;
+        int swave = ((static_cast<int>(WavGenOut) - CRSID_WAVE_MID) * Envelope) / ENVELOPE_MAGNITUDE_DIV;
         if (UNLIKELY(FilterSwitchReso & (1 << Channel)))
         {
-            FilterInput += (swave * Envelope) / ENVELOPE_MAGNITUDE_DIV;
+            FilterInput += swave;
         }
         else if (LIKELY(Channel!=2 || !(VolumeBand & OFF3_BITVAL)))
         {
-            NonFiltered += (swave * Envelope) / ENVELOPE_MAGNITUDE_DIV;
+            NonFiltered += swave;
         }
     }
     // update readable SID1-registers (some SID tunes might use 3rd channel ENV3/OSC3 value as control)
@@ -403,4 +403,3 @@ void WavGen::reset()
 }
 
 }
-

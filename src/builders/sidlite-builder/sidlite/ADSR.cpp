@@ -99,18 +99,26 @@ void ADSR::clock(char cycles)
             *RateCounterPtr -= PrescalePeriod; // reset rate-counter on period-match
             if ((*ADSRstatePtr & ATTACK_BITVAL) || ++(*ExponentCounterPtr) == ADSRexponentPeriods[*EnvelopeCounterPtr])
             {
+                // Attack-state's 1st cycle resets exponential counter too
                 *ExponentCounterPtr = 0;
                 if (*ADSRstatePtr & HOLDZEROn_BITVAL)
                 {
                     if (*ADSRstatePtr & ATTACK_BITVAL)
                     {
                         ++(*EnvelopeCounterPtr);
+                        // If envelope-counter is at level $FF, it can be wrapped around to $00
+                        // by triggering a new attack-phase by raising gate-bit, and is stuck there
+                        // until another attack comes.
                         if (*EnvelopeCounterPtr == 0xFF)
                             *ADSRstatePtr &= ~ATTACK_BITVAL;
                     }
                     else if (!(*ADSRstatePtr & DECAYSUSTAIN_BITVAL) || *EnvelopeCounterPtr != (SR&0xF0)+(SR>>4))
                     {
-                        --(*EnvelopeCounterPtr); // resid adds 1 cycle delay, we omit that mechanism here
+                        // resid adds 1 cycle delay, we omit that mechanism here
+                        --(*EnvelopeCounterPtr);
+                        // If envelope-counter is $00, it can be wrapped to $FF
+                        // by triggering a new release-phase by falling gate-bit,
+                        // then it continues the release from there
                         if (*EnvelopeCounterPtr == 0)
                             *ADSRstatePtr &= ~HOLDZEROn_BITVAL;
                     }
