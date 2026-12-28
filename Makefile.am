@@ -36,6 +36,11 @@ test/testsuite.sh \
 test/testlist \
 src/libs
 
+dist-hook:
+	chmod -R u+w $(distdir)/src/libs
+	rm -rf `find $(distdir)/src/libs -type f -name '*.o' -o -name '*.lo'`
+	rm -rf `find $(distdir)/src/libs -name '.*' ! -name '.' ! -name '..' -exec rm -fr '{}' \;`
+
 #=========================================================
 # Libraries
 lib_LTLIBRARIES = \
