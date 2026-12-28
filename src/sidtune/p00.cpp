@@ -85,7 +85,7 @@ SidTuneBase* p00::load(const char *fileName, const buffer_t& dataBuf)
     const char *ext = SidTuneTools::fileExtOfPath(fileName);
 
     // Combined extension & magic field identification
-    if (strlen(ext) != 4)
+    if (std::strlen(ext) != 4)
         return nullptr;
 
     if (!isdigit(ext[2]) || !isdigit(ext[3]))
@@ -130,7 +130,7 @@ SidTuneBase* p00::load(const char *fileName, const buffer_t& dataBuf)
     std::memcpy(pHeader.name, &dataBuf[X00_ID_LEN], X00_NAME_LEN);
     pHeader.length = dataBuf[X00_ID_LEN + X00_NAME_LEN];
 
-    if (strcmp(pHeader.id, P00_ID))
+    if (std::strcmp(pHeader.id, P00_ID))
         return nullptr;
 
     // File types current supported
