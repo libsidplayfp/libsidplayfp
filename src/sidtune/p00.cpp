@@ -22,15 +22,15 @@
 
 #include "p00.h"
 
-#include <cctype>
-#include <cstdint>
-#include <cstring>
-#include <memory>
-
 #include "sidplayfp/SidTuneInfo.h"
 
 #include "SmartPtr.h"
 #include "SidTuneTools.h"
+
+#include <cctype>
+#include <cstdint>
+#include <cstring>
+#include <memory>
 
 namespace libsidplayfp
 {

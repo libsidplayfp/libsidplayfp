@@ -22,12 +22,12 @@
 
 #include "residfp.h"
 
+#include "properties.h"
+#include "residfp-emu.h"
+
 #include <algorithm>
 #include <new>
 #include <utility>
-
-#include "properties.h"
-#include "residfp-emu.h"
 
 struct ReSIDfpBuilder::config
 {

@@ -22,13 +22,13 @@
 #ifndef COLORRAMBANK_H
 #define COLORRAMBANK_H
 
-#include <cstdint>
-#include <algorithm>
-#include <iterator>
-
 #include "Bank.h"
 
 #include "sidcxx11.h"
+
+#include <cstdint>
+#include <algorithm>
+#include <iterator>
 
 namespace libsidplayfp
 {

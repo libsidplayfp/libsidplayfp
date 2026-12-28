@@ -29,6 +29,8 @@
 
 #include "stil.h"
 
+#include "stringutils.h"
+
 #include <cstdlib>
 #include <cstring>
 #include <cstdio>      // For snprintf() and NULL
@@ -38,8 +40,6 @@
 #include <fstream>
 #include <sstream>
 #include <utility>
-
-#include "stringutils.h"
 
 using namespace std;
 

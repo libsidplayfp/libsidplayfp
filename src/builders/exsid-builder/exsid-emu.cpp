@@ -15,10 +15,6 @@
 
 #include "exsid-emu.h"
 
-#include <cstdio>
-#include <fcntl.h>
-#include <unistd.h>
-
 #ifdef HAVE_EXSID
 #  include <exSID.h>
 #else
@@ -26,6 +22,10 @@
 #endif
 
 #include "sidcxx11.h"
+
+#include <cstdio>
+#include <fcntl.h>
+#include <unistd.h>
 
 namespace libsidplayfp
 {

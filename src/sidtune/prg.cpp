@@ -22,12 +22,12 @@
 
 #include "prg.h"
 
-#include <memory>
-
 #include "sidplayfp/SidTuneInfo.h"
 
 #include "SidTuneTools.h"
 #include "stringutils.h"
+
+#include <memory>
 
 namespace libsidplayfp
 {

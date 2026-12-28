@@ -22,14 +22,6 @@
 
 #include "SidTuneBase.h"
 
-#include <cstring>
-#include <climits>
-#include <iostream>
-#include <iomanip>
-#include <algorithm>
-#include <iterator>
-#include <fstream>
-
 #include "SmartPtr.h"
 #include "SidTuneTools.h"
 #include "SidTuneInfoImpl.h"
@@ -41,6 +33,14 @@
 #include "p00.h"
 #include "prg.h"
 #include "PSID.h"
+
+#include <cstring>
+#include <climits>
+#include <iostream>
+#include <iomanip>
+#include <algorithm>
+#include <iterator>
+#include <fstream>
 
 namespace libsidplayfp
 {

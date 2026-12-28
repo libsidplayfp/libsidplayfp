@@ -1,3 +1,7 @@
+
+#include "usbsid.h"
+#include "usbsid-emu.h"
+
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -5,9 +9,6 @@
 #include <new>
 #include <sstream>
 #include <string>
-
-#include "usbsid.h"
-#include "usbsid-emu.h"
 
 
 USBSIDBuilder::USBSIDBuilder(const char * const name) :

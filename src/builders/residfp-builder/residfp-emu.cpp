@@ -22,14 +22,14 @@
 
 #include "residfp-emu.h"
 
-#include <cmath>
-
 #include "residfp/residfp.h"
 #include "sidplayfp/siddefs.h"
 
 #ifdef HAVE_CONFIG_H
 #  include "config.h"
 #endif
+
+#include <cmath>
 
 #define xstr(s) str(s)
 #define str(s) #s

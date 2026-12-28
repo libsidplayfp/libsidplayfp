@@ -18,13 +18,6 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-#include <string>
-#include <iostream>
-#include <fstream>
-#include <memory>
-#include <cstdlib>
-#include <cstring>
-
 #include "sidplayfp/sidplayfp.h"
 #include "sidplayfp/SidTune.h"
 #include "sidplayfp/sidbuilder.h"
@@ -35,6 +28,13 @@
 #endif
 
 #include "sidcxx11.h"
+
+#include <cstdlib>
+#include <cstring>
+#include <string>
+#include <iostream>
+#include <fstream>
+#include <memory>
 
 /*
  * Adjust these paths to point to existing ROM dumps

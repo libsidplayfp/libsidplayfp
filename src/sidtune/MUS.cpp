@@ -22,14 +22,14 @@
 
 #include "MUS.h"
 
-#include <memory>
-
 #include "sidplayfp/SidTuneInfo.h"
 #include "c64/CPU/opcodes.h"
 
 #include "SmartPtr.h"
 #include "sidendian.h"
 #include "sidmemory.h"
+
+#include <memory>
 
 static const uint8_t sidplayer1[] =
 {

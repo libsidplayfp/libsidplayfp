@@ -22,11 +22,11 @@
 #ifndef IOBANK_H
 #define IOBANK_H
 
-#include <cstdint>
-
 #include "Bank.h"
 
 #include "sidcxx11.h"
+
+#include <cstdint>
 
 namespace libsidplayfp
 {

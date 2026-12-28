@@ -23,8 +23,6 @@
 #ifndef ZERORAMBANK_H
 #define ZERORAMBANK_H
 
-#include <cstdint>
-
 #include "Bank.h"
 #include "SystemRAMBank.h"
 #include "pla.h"
@@ -32,6 +30,8 @@
 #include "Event.h"
 
 #include "sidcxx11.h"
+
+#include <cstdint>
 
 namespace libsidplayfp
 {

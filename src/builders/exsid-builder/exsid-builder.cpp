@@ -14,6 +14,10 @@
  *                                                                         *
  ***************************************************************************/
 
+#include "properties.h"
+#include "exsid.h"
+#include "exsid-emu.h"
+
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -21,10 +25,6 @@
 #include <new>
 #include <sstream>
 #include <string>
-
-#include "properties.h"
-#include "exsid.h"
-#include "exsid-emu.h"
 
 
 exSIDBuilder::exSIDBuilder(const char * const name) :

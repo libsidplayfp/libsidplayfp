@@ -27,11 +27,11 @@
 
 #include "opcodes.h"
 
-#include <cstdio>
 #include "mos6510debug.h"
 
 #include "sidcxx11.h"
 
+#include <cstdio>
 #include <iomanip>
 #include <sstream>
 

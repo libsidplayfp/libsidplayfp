@@ -23,10 +23,10 @@
 
 #include "mos652x.h"
 
+#include "sidendian.h"
+
 #include <algorithm>
 #include <iterator>
-
-#include "sidendian.h"
 
 namespace libsidplayfp
 {

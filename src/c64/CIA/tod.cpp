@@ -23,9 +23,9 @@
 
 #include "tod.h"
 
-#include <cstring>
-
 #include "mos652x.h"
+
+#include <cstring>
 
 namespace libsidplayfp
 {

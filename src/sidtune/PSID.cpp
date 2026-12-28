@@ -23,15 +23,15 @@
 
 #include "PSID.h"
 
-#include <cstring>
-#include <string>
-#include <memory>
-#include <vector>
-
 #include "sidplayfp/SidTuneInfo.h"
 
 #include "sidendian.h"
 #include "sidmd5.h"
+
+#include <cstring>
+#include <string>
+#include <memory>
+#include <vector>
 
 namespace libsidplayfp
 {

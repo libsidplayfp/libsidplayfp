@@ -22,14 +22,14 @@
 
 #include "sidlite-emu.h"
 
-#include <cmath>
-
 //#include "sidlite/siddefs.h"
 #include "sidplayfp/siddefs.h"
 
 #ifdef HAVE_CONFIG_H
 #  include "config.h"
 #endif
+
+#include <cmath>
 
 namespace libsidplayfp
 {

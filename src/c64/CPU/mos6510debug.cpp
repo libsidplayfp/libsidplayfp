@@ -22,12 +22,12 @@
 
 #include "mos6510debug.h"
 
-#include <cstdio>
-#include <cstdlib>
-
 #include "mos6510.h"
 #include "sidendian.h"
 #include "opcodes.h"
+
+#include <cstdio>
+#include <cstdlib>
 
 namespace libsidplayfp
 {

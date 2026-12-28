@@ -21,9 +21,9 @@
 #ifndef PLA_H
 #define PLA_H
 
-#include <cstdint>
-
 #include "Event.h"
+
+#include <cstdint>
 
 namespace libsidplayfp
 {

@@ -22,12 +22,12 @@
 
 #include "sidlite.h"
 
+#include "properties.h"
+#include "sidlite-emu.h"
+
 #include <algorithm>
 #include <new>
 #include <utility>
-
-#include "properties.h"
-#include "sidlite-emu.h"
 
 struct SIDLiteBuilder::config
 {

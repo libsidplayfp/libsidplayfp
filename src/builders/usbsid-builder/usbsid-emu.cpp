@@ -2,16 +2,16 @@
 #include "usbsid.h"
 #include "usbsid-emu.h"
 
+#include "driver/src/USBSID.h"
+#include "driver/src/USBSID_Manager.h"
+
+#include "sidcxx11.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <thread>
-
-#include "driver/src/USBSID.h"
-#include "driver/src/USBSID_Manager.h"
-
-#include "sidcxx11.h"
 
 namespace libsidplayfp
 {

@@ -22,12 +22,12 @@
 #ifndef SYSTEMRAMBANK_H
 #define SYSTEMRAMBANK_H
 
-#include <cstdint>
-#include <cstring>
-
 #include "Bank.h"
 
 #include "sidcxx11.h"
+
+#include <cstdint>
+#include <cstring>
 
 namespace libsidplayfp
 {

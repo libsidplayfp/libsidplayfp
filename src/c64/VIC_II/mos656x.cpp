@@ -31,7 +31,8 @@
 
 #include "mos656x.h"
 
-#include <type_traits>
+#include "sidendian.h"
+
 #include <algorithm>
 #include <iterator>
 #ifdef __cpp_lib_to_underlying
@@ -39,8 +40,6 @@
 #else
 #  include <type_traits>
 #endif
-
-#include "sidendian.h"
 
 namespace libsidplayfp
 {

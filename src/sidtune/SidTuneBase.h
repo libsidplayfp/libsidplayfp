@@ -23,17 +23,17 @@
 #ifndef SIDTUNEBASE_H
 #define SIDTUNEBASE_H
 
-#include <cstdint>
-#include <memory>
-#include <vector>
-#include <string>
-
 #include "sidplayfp/SidTuneInfo.h"
 #include "sidplayfp/siddefs.h"
 
 #include "SidTuneInfoImpl.h"
 
 #include "sidcxx11.h"
+
+#include <cstdint>
+#include <memory>
+#include <vector>
+#include <string>
 
 namespace libsidplayfp
 {

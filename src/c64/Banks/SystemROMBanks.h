@@ -22,15 +22,15 @@
 #ifndef SYSTEMROMBANKS_H
 #define SYSTEMROMBANKS_H
 
-#include <algorithm>
-#include <iterator>
-#include <cstdint>
-#include <cstring>
-
 #include "Bank.h"
 #include "c64/CPU/opcodes.h"
 
 #include "sidcxx11.h"
+
+#include <cstdint>
+#include <cstring>
+#include <algorithm>
+#include <iterator>
 
 namespace libsidplayfp
 {
