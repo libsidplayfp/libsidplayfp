@@ -184,15 +184,15 @@ void Player::initialise()
 
 void Player::discardSamples()
 {
-    for (sidemu* chip: m_chips)
-    {
-        chip->clock();
-        chip->bufferpos(0);
-    }
     if (m_oplemu.locked())
     {
         m_oplemu.clock();
         m_oplemu.bufferpos(0);
+    }
+    for (sidemu* chip: m_chips)
+    {
+        chip->clock();
+        chip->bufferpos(0);
     }
 }
 
@@ -287,6 +287,11 @@ int Player::play(unsigned int cycles)
     {
         m_c64.getEventScheduler()->clockCycles(cycles);
 
+        if (m_oplemu.locked())
+        {
+            m_oplemu.clock();
+            m_oplemu.bufferpos(0);
+        }
         int sampleCount = 0;
         for (sidemu *s: m_chips)
         {
@@ -297,11 +302,6 @@ int Player::play(unsigned int cycles)
             sampleCount = s->bufferpos();
             // Reset the buffer
             s->bufferpos(0);
-        }
-        if (m_oplemu.locked())
-        {
-            m_oplemu.clock(sampleCount);
-            m_oplemu.bufferpos(0);
         }
         return sampleCount;
     }
@@ -403,7 +403,8 @@ bool Player::config(const SidConfig &cfg, bool force)
             sidParams(m_c64.getMainCpuSpeed(), cfg.frequency, cfg.samplingMethod);
             // The OPL buffer must match the current C64 model, like the SID buffers
             if (m_oplemu.locked())
-                m_oplemu.sampling(m_c64.getMainCpuSpeed(), cfg.frequency);
+                m_oplemu.sampling(m_c64.getMainCpuSpeed(), cfg.frequency,
+                                  m_chips.empty() ? nullptr : m_chips.back());
 
             // Configure, setup and install C64 environment/events
             initialise();
