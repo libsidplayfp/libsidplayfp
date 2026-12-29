@@ -29,7 +29,7 @@
 #  include "config.h"
 #endif
 
-#include <cmath>
+#include "sampleBuffer.h"
 
 namespace libsidplayfp
 {
@@ -122,9 +122,7 @@ void SIDLiteEmu::sampling(float systemclock, float freq,
     if (m_buffer)
         delete[] m_buffer;
 
-    // 20ms buffer
-    const int buffersize = std::ceil((freq / 1000.f) * 20.f);
-    m_buffer = new short[buffersize];
+    m_buffer = new short[bufferSize(systemclock, freq)];
     m_status = true;
 }
 

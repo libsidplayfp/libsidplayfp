@@ -88,6 +88,7 @@ src/SidInfoImpl.h \
 src/simpleMixer.cpp \
 src/simpleMixer.h \
 src/romCheck.h \
+src/sampleBuffer.h \
 src/sidemu.cpp \
 src/sidemu.h \
 src/sidendian.h \

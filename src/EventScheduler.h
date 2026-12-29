@@ -150,6 +150,24 @@ public:
     }
 
     /**
+     * Run all events due within the given number of cycles
+     * and advance system time by exactly that amount,
+     * even if the next event is later.
+     *
+     * @param cycles how many cycles to run
+     */
+    void clockCycles(unsigned int cycles)
+    {
+        const event_clock_t end = (getTime(EVENT_CLOCK_PHI1) + cycles) * 2;
+        while (firstEvent && firstEvent->triggerTime < end)
+        {
+            // The budget keeps batched CPU cycles before the end
+            clock(static_cast<unsigned int>((end - firstEvent->triggerTime + 1) / 2));
+        }
+        currentTime = end;
+    }
+
+    /**
      * Skip complete side-effect-free CPU loops before the next chip event.
      * Process events scheduled for the same clock in queue order.
      *
