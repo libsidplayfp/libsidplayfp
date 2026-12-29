@@ -36,7 +36,6 @@
 
 #include "sampleBuffer.h"
 #include <algorithm>
-#include <cmath>
 #include <string>
 
 namespace libsidplayfp
@@ -96,28 +95,34 @@ public:
     /**
      * Clock the OPL chip.
      */
-    void clock()
+    void clock(int samples = -1)
     {
         const event_clock_t cycles = m_eventScheduler->getTime(EVENT_CLOCK_PHI1) - m_accessClk;
         m_accessClk += cycles;
 
-        // Calculate the number of samples to produce
-        //   n = cycles/sysfreq * outputfreq
-        float c = cycles * m_clockRatio + m_err;
-        float bytes = std::ceil(c);
-        m_err = bytes - c;
-        // Rounding up can produce more samples than the buffer holds
-        int n = std::min(static_cast<int>(bytes), m_bufferSize - m_bufferpos);
+        if (samples < 0)
+        {
+            // Keep fractional samples between register accesses.
+            const float count = cycles * m_clockRatio + m_err;
+            const int n = static_cast<int>(count);
+            m_err = count - n;
+            samples = m_bufferpos + n;
+        }
+        else
+        {
+            // The SID count already includes rounding for this buffer.
+            m_err = 0.f;
+        }
 
-        short *buf = m_buffer + m_bufferpos;
-        for (int i=0; i<n; i++)
-            buf[i] = OPL_calc(m_opl);
-        m_bufferpos += n;
+        samples = std::min(samples, m_bufferSize);
+        while (m_bufferpos < samples)
+            m_buffer[m_bufferpos++] = OPL_calc(m_opl);
     }
 
     void reset() override
     {
         OPL_reset(m_opl);
+        m_accessClk = 0;
         m_err = 0.f;
     }
 
