@@ -163,6 +163,46 @@ TEST_FIXTURE(Fixture, TestOplSampleCount)
 }
 
 /*
+ * Splitting play() into smaller calls must not change when
+ * the frequency writes take effect.
+ */
+TEST_FIXTURE(Fixture, TestOplTiming)
+{
+    const std::vector<uint8_t> data = makeTune(
+    {
+        0xa9, 0x63, 0x8d, 0x40, 0xdf, // Select carrier attack/decay
+        0xa9, 0xf0, 0x8d, 0x50, 0xdf, // Fast attack
+        0xa9, 0xb0, 0x8d, 0x40, 0xdf, // Select channel 0
+        0xa9, 0x32, 0x8d, 0x50, 0xdf, // Key on
+        0xa9, 0xa0, 0x8d, 0x40, 0xdf, // Select low frequency byte
+        0x49, 0xff, 0x8d, 0x50, 0xdf, // Alternate between two pitches
+        0x4c, 0x19, 0x10              // jmp $1019
+    });
+    SidTune tune(data.data(), data.size());
+    cfg.forceOpl = true;
+    CHECK(load(tune));
+
+    const int count = engine.play(20000);
+    CHECK(count > 0);
+    if (count <= 0)
+        return;
+    const short *buffer = engine.oplBuffer();
+    const std::vector<short> expected(buffer, buffer + count);
+    CHECK(std::count(expected.begin(), expected.end(), 0) < count);
+
+    CHECK(load(tune));
+    std::vector<short> actual;
+    for (int i = 0; i < 200; i++)
+    {
+        const int samples = engine.play(100);
+        CHECK(samples >= 0);
+        if (samples > 0)
+            actual.insert(actual.end(), engine.oplBuffer(), engine.oplBuffer() + samples);
+    }
+    CHECK(expected == actual);
+}
+
+/*
  * Frequent OPL writes must not overflow the OPL buffer.
  * The buffers must also fit after changing the C64 model.
  * Run with AddressSanitizer to detect invalid memory accesses.

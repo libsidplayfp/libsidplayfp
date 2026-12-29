@@ -35,6 +35,7 @@
 #include "libs/emu8950/emu8950.h"
 
 #include "sampleBuffer.h"
+#include "sidemu.h"
 #include <algorithm>
 #include <string>
 
@@ -62,6 +63,7 @@ protected:
 
     int m_bufferSize = 0;
 
+    sidemu *m_sid = nullptr;
     float m_clockRatio;
     float m_err = 0.f;
 
@@ -69,6 +71,13 @@ protected:
     int m_bufferpos = 0;
 
 protected:
+    void render(int samples)
+    {
+        samples = std::min(samples, m_bufferSize);
+        while (m_bufferpos < samples)
+            m_buffer[m_bufferpos++] = OPL_calc(m_opl);
+    }
+
     void write(uint_least8_t addr, uint8_t data) override
     {
         clock();
@@ -95,28 +104,23 @@ public:
     /**
      * Clock the OPL chip.
      */
-    void clock(int samples = -1)
+    void clock()
     {
+        if (m_sid)
+        {
+            // Apply register changes at the SID resampler's sample position.
+            m_sid->clock();
+            render(m_sid->bufferpos());
+            return;
+        }
+
+        // Hardware SIDs do not produce samples.
         const event_clock_t cycles = m_eventScheduler->getTime(EVENT_CLOCK_PHI1) - m_accessClk;
         m_accessClk += cycles;
-
-        if (samples < 0)
-        {
-            // Keep fractional samples between register accesses.
-            const float count = cycles * m_clockRatio + m_err;
-            const int n = static_cast<int>(count);
-            m_err = count - n;
-            samples = m_bufferpos + n;
-        }
-        else
-        {
-            // The SID count already includes rounding for this buffer.
-            m_err = 0.f;
-        }
-
-        samples = std::min(samples, m_bufferSize);
-        while (m_bufferpos < samples)
-            m_buffer[m_bufferpos++] = OPL_calc(m_opl);
+        const float count = cycles * m_clockRatio + m_err;
+        const int n = static_cast<int>(count);
+        m_err = count - n;
+        render(m_bufferpos + n);
     }
 
     void reset() override
@@ -150,6 +154,7 @@ public:
             OPL_delete(m_opl);
 
         m_opl = nullptr;
+        m_sid = nullptr;
         m_eventScheduler = nullptr;
     }
 
@@ -160,9 +165,11 @@ public:
      *
      * @param systemfreq
      * @param outputfreq
+     * @param sid SID providing the sample count for play()
      */
-    void sampling(float systemfreq, float outputfreq)
+    void sampling(float systemfreq, float outputfreq, sidemu *sid)
     {
+        m_sid = sid && sid->buffer() ? sid : nullptr;
         delete [] m_buffer;
         m_bufferSize = bufferSize(systemfreq, outputfreq);
         m_buffer = new short[m_bufferSize];
