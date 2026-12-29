@@ -105,6 +105,11 @@ private:
     void initialise();
 
     /**
+     * Clock all chips and drop the samples produced.
+     */
+    void discardSamples();
+
+    /**
      * Release the SID builders.
      */
     void releaseChips();

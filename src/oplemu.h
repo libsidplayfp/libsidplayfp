@@ -34,6 +34,8 @@
 
 #include "libs/emu8950/emu8950.h"
 
+#include "sampleBuffer.h"
+#include <algorithm>
 #include <cmath>
 #include <string>
 
@@ -58,6 +60,8 @@ protected:
 
     /// The sample buffer
     short *m_buffer = nullptr;
+
+    int m_bufferSize = 0;
 
     float m_clockRatio;
     float m_err = 0.f;
@@ -102,7 +106,8 @@ public:
         float c = cycles * m_clockRatio + m_err;
         float bytes = std::ceil(c);
         m_err = bytes - c;
-        int n = static_cast<int>(bytes);
+        // Rounding up can produce more samples than the buffer holds
+        int n = std::min(static_cast<int>(bytes), m_bufferSize - m_bufferpos);
 
         short *buf = m_buffer + m_bufferpos;
         for (int i=0; i<n; i++)
@@ -153,10 +158,9 @@ public:
      */
     void sampling(float systemfreq, float outputfreq)
     {
-        // 20ms buffer
-        const int buffersize = std::ceil(20.f * outputfreq / 1000.f);
         delete [] m_buffer;
-        m_buffer = new short[buffersize];
+        m_bufferSize = bufferSize(systemfreq, outputfreq);
+        m_buffer = new short[m_bufferSize];
         m_clockRatio = outputfreq / systemfreq;
     }
 

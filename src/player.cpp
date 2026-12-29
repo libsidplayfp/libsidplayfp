@@ -32,7 +32,7 @@
 
 #include "sidcxx11.h"
 
-#include <cmath>
+#include "sampleBuffer.h"
 #include <ctime>
 
 namespace libsidplayfp
@@ -57,9 +57,6 @@ const char ERR_UNSUPPORTED_SIZE[]     = "SIDPLAYER ERROR: Size of music data exc
 const char ERR_INVALID_PERCENTAGE[]   = "SIDPLAYER ERROR: Percentage value out of range.";
 const char ERR_BAD_BUF_SIZE[]         = "SIDPLAYER ERROR: Bad buffer size";
 const char ERR_INVALID_CONF[]         = "SIDPLAYER ERROR: Invalid configuration";
-
-// Limit to roughly 20ms
-constexpr unsigned int MAX_CYCLES = 20000;
 
 /**
  * Configuration error exception.
@@ -148,16 +145,7 @@ void Player::initialise()
         for (int j = 0; j < 3; j++)
             m_c64.clock();
 
-        for (sidemu* chip: m_chips)
-        {
-            chip->clock();
-            chip->bufferpos(0);
-        }
-        if (m_oplemu.locked())
-        {
-            m_oplemu.clock();
-            m_oplemu.bufferpos(0);
-        }
+        discardSamples();
     }
 
     psiddrv driver(m_tune->getInfo());
@@ -192,6 +180,20 @@ void Player::initialise()
 #endif
 
     m_startTime = m_c64.getTimeMs();
+}
+
+void Player::discardSamples()
+{
+    for (sidemu* chip: m_chips)
+    {
+        chip->clock();
+        chip->bufferpos(0);
+    }
+    if (m_oplemu.locked())
+    {
+        m_oplemu.clock();
+        m_oplemu.bufferpos(0);
+    }
 }
 
 bool Player::load(SidTune *tune)
@@ -283,8 +285,7 @@ int Player::play(unsigned int cycles)
 
     try
     {
-        for (unsigned int i = 0; i < cycles;)
-            i += m_c64.clock(cycles - i);
+        m_c64.getEventScheduler()->clockCycles(cycles);
 
         int sampleCount = 0;
         for (sidemu *s: m_chips)
@@ -307,6 +308,8 @@ int Player::play(unsigned int cycles)
     catch (MOS6510::haltInstruction const &ill)
     {
         m_errorString = ill.message();
+        // Otherwise the next call would add to these samples
+        discardSamples();
         return -1;
     }
 }
@@ -361,7 +364,6 @@ bool Player::config(const SidConfig &cfg, bool force)
             if (tuneInfo->fmOpl() || cfg.forceOpl)
             {
                 int model = (cfg.oplModel == SidConfig::YM3526) ? 1 : 2;
-                m_oplemu.sampling(m_c64.getMainCpuSpeed(), cfg.frequency);
                 m_oplemu.lock(m_c64.getEventScheduler(), cfg.frequency, model);
                 m_c64.setOpl(&m_oplemu);
             }
@@ -399,6 +401,9 @@ bool Player::config(const SidConfig &cfg, bool force)
             m_c64.setCiaModel(ciaModel);
 
             sidParams(m_c64.getMainCpuSpeed(), cfg.frequency, cfg.samplingMethod);
+            // The OPL buffer must match the current C64 model, like the SID buffers
+            if (m_oplemu.locked())
+                m_oplemu.sampling(m_c64.getMainCpuSpeed(), cfg.frequency);
 
             // Configure, setup and install C64 environment/events
             initialise();
@@ -650,8 +655,7 @@ int Player::getBufSize(unsigned int cycles)
         cycles = MAX_CYCLES;
     }
 
-    double size = static_cast<double>(m_cfg.frequency) / m_c64.getMainCpuSpeed() * cycles;
-    return  static_cast<int>(std::ceil(size)) * m_simpleMixer->channels();
+    return bufferSize(m_c64.getMainCpuSpeed(), m_cfg.frequency, cycles) * m_simpleMixer->channels();
 }
 
 }

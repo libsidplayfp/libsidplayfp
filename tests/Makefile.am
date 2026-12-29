@@ -11,6 +11,7 @@ AM_CPPFLAGS = \
 TESTS = \
 TestPSID \
 TestPSIDv5 \
+TestPlayer \
 TestMUS \
 TestMos6510 \
 TestMD5
@@ -26,6 +27,11 @@ TestPSIDv5_SOURCES = \
 Main.cpp \
 TestPSIDv5.cpp
 TestPSIDv5_LDADD = $(top_builddir)/src/libsidplayfp.la
+
+TestPlayer_SOURCES = \
+Main.cpp \
+TestPlayer.cpp
+TestPlayer_LDADD = $(top_builddir)/src/libsidplayfp.la
 
 TestMUS_SOURCES = \
 Main.cpp \
