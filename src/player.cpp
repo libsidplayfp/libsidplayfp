@@ -300,7 +300,7 @@ int Player::play(unsigned int cycles)
         }
         if (m_oplemu.locked())
         {
-            m_oplemu.clock();
+            m_oplemu.clock(sampleCount);
             m_oplemu.bufferpos(0);
         }
         return sampleCount;

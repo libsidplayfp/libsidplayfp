@@ -25,6 +25,7 @@
 #include "../src/sidplayfp/SidConfig.h"
 #include "../src/builders/sidlite-builder/sidlite.h"
 
+#include <algorithm>
 #include <stdint.h>
 #include <vector>
 
@@ -137,6 +138,27 @@ TEST_FIXTURE(Fixture, TestPlayRunsRequestedCycles)
         const double exact = (cycles < 20000 ? cycles : 20000) * 100. * FREQUENCY / 985248;
         CHECK(total >= exact - 1);
         CHECK(total <= exact * 1.005);
+    }
+}
+
+/*
+ * Selecting an OPL register makes no sound. Only the samples
+ * returned by play() should be filled with silence.
+ */
+TEST_FIXTURE(Fixture, TestOplSampleCount)
+{
+    const std::vector<uint8_t> data = makeTune(oplWrites);
+    SidTune tune(data.data(), data.size());
+    cfg.forceOpl = true;
+    CHECK(load(tune));
+
+    short *buffer = engine.oplBuffer();
+    const int size = engine.getBufSize(20000);
+    for (int i = 0; i < 10; i++)
+    {
+        std::fill_n(buffer, size, 1);
+        const int samples = engine.play(5000);
+        CHECK_EQUAL(samples, std::count(buffer, buffer + size, 0));
     }
 }
 
